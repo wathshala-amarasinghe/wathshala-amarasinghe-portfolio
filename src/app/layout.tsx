@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { siteConfig } from "@/lib/site-config";
 import { SkipLink } from "@/components/ui/skip-link";
 import "./globals.css";
@@ -68,6 +69,7 @@ export default function RootLayout({
       <body>
         <SkipLink />
         {children}
+        <Analytics />
       </body>
     </html>
   );
