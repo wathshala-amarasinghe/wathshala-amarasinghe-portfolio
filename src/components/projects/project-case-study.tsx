@@ -128,6 +128,47 @@ function LumiShowcase({ project }: { project: Project }) {
   );
 }
 
+function InfoLankaShowcase({ project }: { project: Project }) {
+  if (!project.coverImage) return null;
+
+  return (
+    <section
+      aria-label="Info Lanka Security design gallery"
+      className="space-y-6"
+    >
+      <Image
+        src={project.coverImage.src}
+        alt={project.coverImage.alt}
+        width={project.coverImage.width}
+        height={project.coverImage.height}
+        sizes="(max-width: 1024px) 100vw, 1024px"
+        className="h-auto w-full rounded-[var(--radius-2xl)]"
+      />
+      <div className="grid items-start gap-6 sm:grid-cols-[5fr_3fr]">
+        {project.gallery.map((media) => (
+          <a
+            key={media.src}
+            href={media.src}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`View full-size: ${media.alt}`}
+            className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-divider)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-primary)]"
+          >
+            <Image
+              src={media.src}
+              alt={media.alt}
+              width={media.width}
+              height={media.height}
+              sizes="(max-width: 640px) 100vw, 55vw"
+              className="h-auto w-full"
+            />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function LmtGoShowcase({ project }: { project: Project }) {
   return (
     <section aria-label="LMT GO design gallery" className="space-y-8">
@@ -188,6 +229,12 @@ export function ProjectCaseStudy({ project, detail }: ProjectCaseStudyProps) {
   const isSmartPos = project.slug === "smart-web-pos";
   const isLumi = project.slug === "lumi";
   const isLmtGo = project.slug === "lmt-go";
+  const isInfoLanka = project.slug === "info-lanka-security";
+  const projectLinks = [
+    { label: "View live website", href: project.liveUrl },
+    { label: "View design in Figma", href: project.figmaUrl },
+    { label: "View GitHub repository", href: project.repositoryUrl },
+  ];
 
   return (
     <article className="pb-24 sm:pb-32">
@@ -218,6 +265,24 @@ export function ProjectCaseStudy({ project, detail }: ProjectCaseStudyProps) {
           <div className="mt-10">
             <ProjectMetadata project={project} />
           </div>
+          {isInfoLanka && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {projectLinks.map(({ label, href }) =>
+                href ? (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-divider)] px-5 py-3 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent-primary)]"
+                  >
+                    {label}
+                    <ExternalLink size={16} aria-hidden="true" />
+                  </a>
+                ) : null
+              )}
+            </div>
+          )}
         </Reveal>
       </Container>
 
@@ -229,6 +294,8 @@ export function ProjectCaseStudy({ project, detail }: ProjectCaseStudyProps) {
             <LumiShowcase project={project} />
           ) : isLmtGo ? (
             <LmtGoShowcase project={project} />
+          ) : isInfoLanka ? (
+            <InfoLankaShowcase project={project} />
           ) : (
             <NationSpiceArtwork project={project} />
           )}
@@ -313,7 +380,9 @@ export function ProjectCaseStudy({ project, detail }: ProjectCaseStudyProps) {
                 >
                   {isLumi || isLmtGo
                     ? "What the prototype covers"
-                    : "What forms the identity"}
+                    : isInfoLanka
+                      ? "What the website covers"
+                      : "What forms the identity"}
                 </h2>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {detail.focusAreas.map((area) => (

@@ -18,9 +18,52 @@ export interface CaseStudyDetail {
 }
 
 export const caseStudies: Record<
-  "lmt-go" | "lumi" | "smart-web-pos" | "nation-spice",
+  "lmt-go" | "lumi" | "smart-web-pos" | "nation-spice" | "info-lanka-security",
   CaseStudyDetail
 > = {
+  "info-lanka-security": {
+    eyebrow: "Website design and development case study",
+    headline: "Helping clients find the right security service and ask for a quote",
+    introduction:
+      "Info Lanka Security & Investigation needed a website that explained its guarding, investigation and consultancy services and gave prospective clients a clear way to get in touch.",
+    challenge:
+      "A visitor might arrive looking for residential guarding, security for a business or help with an investigation. The site needed to explain those options clearly and let visitors request a quotation with the details they already know, including on a phone.",
+    contribution:
+      "I designed the desktop and mobile screens in Figma and built the responsive site in Next.js. The work covered the homepage, the service directory and detail pages, reusable navigation, and the enquiry form and its feedback states.",
+    decisions: [
+      {
+        title: "Give visitors two clear starting points",
+        description:
+          "The homepage pairs Explore Services with Get a Quotation. A service and location selector lets visitors carry those choices into the enquiry form.",
+      },
+      {
+        title: "Give each service its own page",
+        description:
+          "The directory gives visitors six services to compare. Dedicated pages explain where each service applies and provide a direct route to request a quotation.",
+      },
+      {
+        title: "Design the form around real use",
+        description:
+          "The mobile layout stacks the enquiry fields and keeps the quotation action within easy reach. The Figma file includes validation and unavailable-verification states alongside the main form.",
+      },
+    ],
+    focusLabel: "Website features",
+    focusAreas: [
+      "Responsive homepage",
+      "Service directory",
+      "Service detail pages",
+      "Service and location selection",
+      "Quotation form",
+      "Form feedback states",
+    ],
+    resultTitle: "A live site that connects service discovery with enquiries",
+    result:
+      "The published site gives visitors a way to browse the full service offering, read about a specific service and start an enquiry. The Figma file documents desktop and mobile layouts alongside navigation and form states.",
+    nextSteps: [
+      "Observe whether first-time visitors can find the correct service on mobile.",
+      "Check how visitors recover after an incomplete or blocked quotation submission.",
+    ],
+  },
   "lmt-go": {
     eyebrow: "Independent passenger-app redesign study",
     headline: "Show your QR, find the right bus and follow your journey",

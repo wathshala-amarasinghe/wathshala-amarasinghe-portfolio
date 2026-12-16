@@ -248,6 +248,48 @@ export const projects: Project[] = [
     featured: false,
     order: 5,
   },
+  {
+    slug: "info-lanka-security",
+    title: "Info Lanka Security",
+    client: "Info Lanka Security & Investigation (Pvt) Ltd.",
+    year: 2026,
+    categories: ["UI Design", "Web Design"],
+    shortDescription:
+      "A responsive company website for a Sri Lankan security provider, with service pages and a quotation flow for commercial and residential clients.",
+    role: "UI/UX Designer & Web Developer",
+    tools: ["Figma", "Next.js", "TypeScript", "Cloudflare Workers"],
+    figmaUrl:
+      "https://www.figma.com/design/ibyYQCV5mB5mfjJ5u4Jk47/info-lanka-security-UI-UX-DESIGN?node-id=0-1",
+    liveUrl: "https://infolankasecurity.lk/",
+    repositoryUrl: "https://github.com/wathshala-amarasinghe/info-lanka-security",
+    coverImage: {
+      type: "image",
+      src: "/images/projects/ui_ux/infolankasecurity/Info-Lanka-Security-Desktop-and-Mobile-Cover.webp",
+      alt: "Info Lanka Security homepage mockup in a desktop browser and on a phone",
+      width: 1600,
+      height: 900,
+    },
+    heroMedia: null,
+    gallery: [
+      {
+        type: "image",
+        src: "/images/projects/ui_ux/infolankasecurity/services-design.webp",
+        alt: "Desktop services page with six security service cards and a quotation link",
+        width: 1200,
+        height: 1600,
+      },
+      {
+        type: "image",
+        src: "/images/projects/ui_ux/infolankasecurity/mobile-home-design.webp",
+        alt: "Mobile homepage showing the stacked layout, service selector and quotation button",
+        width: 382,
+        height: 840,
+      },
+    ],
+    status: "published",
+    featured: false,
+    order: 6,
+  },
 ];
 
 export const featuredProjects = projects

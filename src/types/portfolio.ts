@@ -45,6 +45,8 @@ export interface Project {
   role: string;
   tools: string[];
   figmaUrl?: string;
+  liveUrl?: string;
+  repositoryUrl?: string;
   coverImage: ProjectMedia | null;
   cardImage?: ProjectMedia;
   heroMedia: ProjectMedia | null;

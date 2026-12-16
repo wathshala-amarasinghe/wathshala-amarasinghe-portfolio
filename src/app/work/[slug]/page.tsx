@@ -88,7 +88,8 @@ export default async function WorkPage({
     slug === "lmt-go" ||
     slug === "lumi" ||
     slug === "smart-web-pos" ||
-    slug === "nation-spice"
+    slug === "nation-spice" ||
+    slug === "info-lanka-security"
   ) {
     return (
       <PortfolioShell>

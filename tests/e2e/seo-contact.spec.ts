@@ -86,6 +86,7 @@ test.describe("SEO metadata", () => {
     { slug: "lumi", heading: "LUMI" },
     { slug: "smart-web-pos", heading: "Smart Web POS System" },
     { slug: "nation-spice", heading: "Nation Spice" },
+    { slug: "info-lanka-security", heading: "Info Lanka Security" },
   ]) {
     test(`${project.heading} has a complete indexable case study`, async ({
       page,
@@ -135,6 +136,38 @@ test.describe("SEO metadata", () => {
           )
         ).toBe(true);
       }
+      if (project.slug === "info-lanka-security") {
+        await expect(
+          page.getByRole("link", { name: "View live website" })
+        ).toHaveAttribute("href", "https://infolankasecurity.lk/");
+        await expect(
+          page.getByRole("link", { name: "View design in Figma" })
+        ).toHaveAttribute("href", /figma\.com\/design\/ibyYQCV5mB5mfjJ5u4Jk47/);
+        await expect(
+          page.getByRole("link", { name: "View GitHub repository" })
+        ).toHaveAttribute(
+          "href",
+          "https://github.com/wathshala-amarasinghe/info-lanka-security"
+        );
+        const gallery = page.getByRole("region", {
+          name: "Info Lanka Security design gallery",
+        });
+        const images = gallery.getByRole("img");
+        await expect(images).toHaveCount(3);
+        for (const image of await images.all()) {
+          await image.scrollIntoViewIfNeeded();
+          await expect
+            .poll(() =>
+              image.evaluate((element: HTMLImageElement) => element.naturalWidth)
+            )
+            .toBeGreaterThan(0);
+        }
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= window.innerWidth
+          )
+        ).toBe(true);
+      }
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
         `${productionUrl}/work/${project.slug}`
@@ -164,6 +197,7 @@ test.describe("SEO metadata", () => {
       `${productionUrl}/work/smart-web-pos`,
       `${productionUrl}/work/nation-spice`,
       `${productionUrl}/work/lmt-go`,
+      `${productionUrl}/work/info-lanka-security`,
     ]);
     expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(1);
   });

@@ -76,17 +76,17 @@ test.describe("Homepage", () => {
     const workSection = page.locator("#work");
     const projectCards = workSection.locator("[data-project]");
 
-    await expect(projectCards).toHaveCount(5);
+    await expect(projectCards).toHaveCount(6);
 
     await workSection
       .getByRole("button", { name: "Web Development", exact: true })
       .click();
-    await expect(projectCards).toHaveCount(2);
+    await expect(projectCards).toHaveCount(3);
     expect(
       await projectCards.evaluateAll((cards) =>
         cards.map((card) => card.dataset.project)
       )
-    ).toEqual(["kavon", "smart-web-pos"]);
+    ).toEqual(["kavon", "smart-web-pos", "info-lanka-security"]);
     const kavonPreview = workSection
       .locator('[data-project="kavon"] img')
       .first();
@@ -106,12 +106,36 @@ test.describe("Homepage", () => {
     await workSection
       .getByRole("button", { name: "UI/UX Design", exact: true })
       .click();
-    await expect(projectCards).toHaveCount(4);
+    await expect(projectCards).toHaveCount(5);
     expect(
       await projectCards.evaluateAll((cards) =>
         cards.map((card) => card.dataset.project)
       )
-    ).toEqual(["kavon", "lumi", "smart-web-pos", "lmt-go"]);
+    ).toEqual([
+      "kavon",
+      "lumi",
+      "smart-web-pos",
+      "lmt-go",
+      "info-lanka-security",
+    ]);
+    const infoLankaCard = workSection.locator(
+      '[data-project="info-lanka-security"]'
+    );
+    await expect(infoLankaCard).toHaveAttribute(
+      "href",
+      "/work/info-lanka-security"
+    );
+    const infoLankaCover = infoLankaCard.getByRole("img");
+    await infoLankaCover.scrollIntoViewIfNeeded();
+    await expect(infoLankaCover).toHaveAttribute(
+      "src",
+      /Info-Lanka-Security-Desktop-and-Mobile-Cover\.webp/
+    );
+    await expect
+      .poll(() =>
+        infoLankaCover.evaluate((image: HTMLImageElement) => image.naturalWidth)
+      )
+      .toBeGreaterThan(0);
     const lumiPreview = workSection.locator('[data-project="lumi"] img');
     await lumiPreview.scrollIntoViewIfNeeded();
     await expect(lumiPreview).toBeVisible();
