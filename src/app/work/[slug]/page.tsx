@@ -7,6 +7,35 @@ import { ProjectCaseStudy } from "@/components/projects/project-case-study";
 import { caseStudies } from "@/data/case-studies";
 import { siteConfig } from "@/lib/site-config";
 
+const searchMetadata: Record<string, { title: string; description?: string }> = {
+  kavon: {
+    title: "KAVON E-commerce Website Case Study",
+    description:
+      "A responsive streetwear storefront and admin dashboard. See how I designed and built KAVON’s online store with Next.js, Express, and MongoDB.",
+  },
+  lumi: {
+    title: "LUMI Streaming Website Design",
+    description:
+      "A movie-streaming UI/UX case study in Figma covering discovery, search, trailers, watchlists, and reduced-motion states.",
+  },
+  "smart-web-pos": {
+    title: "Smart Web POS Software Case Study",
+    description:
+      "A retail point-of-sale case study covering billing, inventory, customer and supplier records, and sales reporting with React and PostgreSQL.",
+  },
+  "nation-spice": {
+    title: "Nation Spice Brand Identity",
+    description:
+      "A Sri Lankan spice brand identity case study featuring a logo that combines the island silhouette with illustrated cinnamon, chilli, and curry leaves.",
+  },
+  "lmt-go": {
+    title: "LMT GO Bus Travel App Redesign",
+    description:
+      "An independent bus app redesign in Figma featuring QR boarding, journey planning, and live, scheduled, and unavailable arrival states.",
+  },
+  "info-lanka-security": { title: "Info Lanka Security Website Design" },
+};
+
 export function generateStaticParams() {
   return projects
     .filter((p) => p.status === "published")
@@ -29,14 +58,9 @@ export async function generateMetadata({
     };
   }
 
-  const title =
-    slug === "kavon"
-      ? "KAVON — Full-Stack E-commerce Case Study"
-      : project.title;
-  const description =
-    slug === "kavon"
-      ? "I designed and built KAVON's online store: a responsive storefront, protected admin dashboard, and Express/MongoDB API with server-side validation."
-      : project.shortDescription;
+  const search = searchMetadata[project.slug];
+  const title = search?.title ?? project.title;
+  const description = search?.description ?? project.shortDescription;
   const canonicalPath = `/work/${project.slug}`;
   const image =
     project.coverImage?.src ?? siteConfig.ogImage ?? "/opengraph-image";
@@ -76,27 +100,59 @@ export default async function WorkPage({
     notFound();
   }
 
-  if (slug === "kavon") {
-    return (
-      <PortfolioShell>
+  const detail = Object.hasOwn(caseStudies, slug)
+    ? caseStudies[slug as keyof typeof caseStudies]
+    : undefined;
+  if (slug !== "kavon" && !detail) {
+    notFound();
+  }
+
+  const homeUrl = new URL("/", siteConfig.url).href;
+  const pageUrl = new URL(`/work/${project.slug}`, homeUrl).href;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${pageUrl}#case-study`,
+        url: pageUrl,
+        name: project.title,
+        description: searchMetadata[project.slug]?.description ?? project.shortDescription,
+        image: project.coverImage
+          ? new URL(project.coverImage.src, homeUrl).href
+          : undefined,
+        author: {
+          "@type": "Person",
+          "@id": `${homeUrl}#person`,
+          name: siteConfig.name,
+          url: homeUrl,
+        },
+        inLanguage: siteConfig.locale,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Portfolio", item: homeUrl },
+          { "@type": "ListItem", position: 2, name: project.title, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <PortfolioShell>
+      <script
+        id="case-study-structured-data"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      {detail ? (
+        <ProjectCaseStudy project={project} detail={detail} />
+      ) : (
         <KavonCaseStudy />
-      </PortfolioShell>
-    );
-  }
-
-  if (
-    slug === "lmt-go" ||
-    slug === "lumi" ||
-    slug === "smart-web-pos" ||
-    slug === "nation-spice" ||
-    slug === "info-lanka-security"
-  ) {
-    return (
-      <PortfolioShell>
-        <ProjectCaseStudy project={project} detail={caseStudies[slug]} />
-      </PortfolioShell>
-    );
-  }
-
-  notFound();
+      )}
+    </PortfolioShell>
+  );
 }

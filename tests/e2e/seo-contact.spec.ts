@@ -172,6 +172,24 @@ test.describe("SEO metadata", () => {
         "href",
         `${productionUrl}/work/${project.slug}`
       );
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        "content",
+        /^.{1,160}$/
+      );
+      const caseStudyData = JSON.parse(
+        (await page.locator("#case-study-structured-data").textContent()) ?? "{}"
+      );
+      expect(caseStudyData["@graph"]).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            "@type": "CreativeWork",
+            name: project.heading,
+            url: `${productionUrl}/work/${project.slug}`,
+            author: expect.objectContaining({ "@id": `${productionUrl}/#person` }),
+          }),
+          expect.objectContaining({ "@type": "BreadcrumbList" }),
+        ])
+      );
     });
   }
 

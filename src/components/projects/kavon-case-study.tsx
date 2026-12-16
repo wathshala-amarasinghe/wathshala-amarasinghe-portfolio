@@ -296,9 +296,9 @@ function AdminCapabilities() {
           <div className="mb-3 text-2xl" aria-hidden="true">
             {icon}
           </div>
-          <h4 className="mb-1.5 text-sm font-semibold text-[--color-text-primary]">
+          <h3 className="mb-1.5 text-sm font-semibold text-[--color-text-primary]">
             {title}
-          </h4>
+          </h3>
           <p className="max-w-none text-sm leading-relaxed text-[--color-text-secondary]">
             {body}
           </p>

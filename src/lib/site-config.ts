@@ -4,9 +4,9 @@ export const siteConfig: SiteConfig = {
   name: "Wathshala Amarasinghe",
   title: "Wathshala Amarasinghe | UI/UX Engineer in Sri Lanka",
   description:
-    "UI/UX Engineer based in Sri Lanka. Crafting purposeful digital experiences through thoughtful research, interaction design, and visual craft.",
+    "Wathshala Amarasinghe is a UI/UX engineer and product designer in Sri Lanka. Explore case studies in web design, design systems, and frontend development.",
   url: "https://wathshalaamarasinghe.com",
-  contentUpdatedAt: "2026-11-25",
+  contentUpdatedAt: "2026-12-16",
   locale: "en",
   themeColor: "#08090D",
   twitterHandle: null,

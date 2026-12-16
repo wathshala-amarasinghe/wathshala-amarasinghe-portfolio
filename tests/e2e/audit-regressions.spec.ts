@@ -15,7 +15,7 @@ test("unknown case study returns 404 and offers a link home", async ({
   );
   await page.getByRole("link", { name: "Back to portfolio" }).click();
   await expect(
-    page.getByRole("heading", { level: 1, name: /digital products/i })
+    page.getByRole("heading", { level: 1, name: "Wathshala Amarasinghe" })
   ).toBeVisible();
 });
 

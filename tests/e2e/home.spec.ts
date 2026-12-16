@@ -34,8 +34,8 @@ test.describe("Homepage", () => {
     await page.goto("/", { waitUntil: "networkidle" });
 
     await expect(
-      page.getByRole("heading", { level: 1, name: /digital products/i })
-    ).toContainText(/people love to use/i);
+      page.getByRole("heading", { level: 1, name: "Wathshala Amarasinghe" })
+    ).toBeVisible();
 
     const isMobile = await page.evaluate(() => window.innerWidth < 1024);
     if (isMobile) {

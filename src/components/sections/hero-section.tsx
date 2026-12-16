@@ -3,6 +3,7 @@
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
 import { experience } from "@/data/experience";
+import { profile } from "@/data/profile";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -54,17 +55,7 @@ export function HeroSection() {
           </p>
 
           <h1 className="font-display mb-8 max-w-4xl text-[clamp(2.5rem,5vw+1rem,4.5rem)] leading-none font-bold tracking-tight text-[--color-text-primary]">
-            I design &amp; build digital products that{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10 text-[var(--color-accent-text)] italic">
-                people
-              </span>
-              <span
-                className="absolute -bottom-1 left-0 h-0.75 w-full rounded-full bg-[#6B191F] opacity-40"
-                aria-hidden="true"
-              />
-            </span>{" "}
-            <span className="text-[#E8D4C3]">love</span> to use.
+            {profile.name}
           </h1>
 
           <p className="mb-8 text-xl font-medium text-[--color-text-secondary] sm:text-2xl">
