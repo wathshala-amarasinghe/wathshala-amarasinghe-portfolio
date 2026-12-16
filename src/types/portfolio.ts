@@ -46,6 +46,7 @@ export interface Project {
   tools: string[];
   figmaUrl?: string;
   coverImage: ProjectMedia | null;
+  cardImage?: ProjectMedia;
   heroMedia: ProjectMedia | null;
   gallery: ProjectMedia[];
   status: PublishedStatus;

@@ -115,7 +115,15 @@ test.describe("Homepage", () => {
     const lumiPreview = workSection.locator('[data-project="lumi"] img');
     await lumiPreview.scrollIntoViewIfNeeded();
     await expect(lumiPreview).toBeVisible();
-    await expect(lumiPreview).toHaveAttribute("src", /lumi-home\.webp/);
+    await expect(lumiPreview).toHaveAttribute(
+      "src",
+      /LUMI-Desktop-and-Mobile-Cover\.webp/
+    );
+    await expect
+      .poll(() =>
+        lumiPreview.evaluate((image: HTMLImageElement) => image.naturalWidth)
+      )
+      .toBeGreaterThan(0);
     await expect(workSection.locator("video")).toHaveCount(0);
 
     await workSection
@@ -131,19 +139,23 @@ test.describe("Homepage", () => {
       "data-project",
       "nation-spice"
     );
-    const nationSpiceLogo = projectCards.first().getByRole("img", {
-      name: /Nation Spice logo/i,
+    const nationSpiceCover = projectCards.first().getByRole("img", {
+      name: /Nation Spice.*packaging mockups/i,
     });
-    await expect(nationSpiceLogo).toBeVisible();
+    await expect(nationSpiceCover).toBeVisible();
+    await expect(nationSpiceCover).toHaveAttribute(
+      "src",
+      /Nation-Spice-Packaging-Cover\.webp/
+    );
     await expect
       .poll(() =>
-        nationSpiceLogo.evaluate(
+        nationSpiceCover.evaluate(
           (image: HTMLImageElement) => image.naturalWidth
         )
       )
       .toBeGreaterThan(0);
     expect(
-      await nationSpiceLogo.evaluate((image) => ({
+      await nationSpiceCover.evaluate((image) => ({
         fit: getComputedStyle(image).objectFit,
         position: getComputedStyle(image).objectPosition,
       }))

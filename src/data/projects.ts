@@ -37,8 +37,8 @@ export const projects: Project[] = [
     tools: ["Figma", "React", "Node.js"],
     coverImage: {
       type: "image",
-      src: "/images/projects/web_development/kavon/01-home-hero.jpg",
-      alt: "KAVON storefront homepage — 'WEAR POWER. WEAR KAVON.' hero banner with navigation and featured collections",
+      src: "/images/projects/web_development/kavon/KAVON-Homepage-Desktop-and-Mobile.webp",
+      alt: "KAVON.net storefront homepage with the Tactical collection banner on desktop and mobile",
     },
     heroMedia: null,
     gallery: [
@@ -107,6 +107,11 @@ export const projects: Project[] = [
       "Designed a cinematic online movie-watching experience in Figma, including content discovery, interactive title cards, trailer playback, saved titles, motion controls and a connected desktop prototype.",
     role: "UI/UX Designer",
     tools: ["Figma", "Interactive Prototyping"],
+    cardImage: {
+      type: "image",
+      src: "/images/projects/ui_ux/lumi/LUMI-Desktop-and-Mobile-Cover.webp",
+      alt: "LUMI streaming homepage showing the Zootopia 2 feature on desktop and mobile",
+    },
     coverImage: {
       type: "image",
       src: "/images/projects/ui_ux/lumi/lumi-home.webp",
@@ -171,6 +176,11 @@ export const projects: Project[] = [
       "Created a Sri Lankan spice identity that brings together the island silhouette with cinnamon, chilli, curry leaves, cloves, cardamom and pepper. The warm earthy palette and classic serif wordmark communicate natural ingredients, local origin and the rich taste of Ceylon.",
     role: "Logo & Brand Identity Designer",
     tools: [],
+    cardImage: {
+      type: "image",
+      src: "/images/projects/graphic/Nation-Spice-Packaging-Cover.webp",
+      alt: "Nation Spice logo alongside Ceylon cinnamon and chilli flakes packaging mockups",
+    },
     coverImage: {
       type: "image",
       src: "/images/projects/graphic/Nation_Spice.jpg",

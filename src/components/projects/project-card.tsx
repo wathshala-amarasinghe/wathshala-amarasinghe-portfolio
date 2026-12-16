@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 
 export function ProjectCard({ project }: { project: Project }) {
   const isBrandVisual = project.categories.includes("Brand & Visual");
+  const cardImage = project.cardImage ?? project.coverImage;
 
   const CardWrapper = project.status === "published" ? "a" : "div";
   const href =
@@ -40,10 +41,10 @@ export function ProjectCard({ project }: { project: Project }) {
             isBrandVisual ? "bg-[#f8efe4]" : "bg-black/75"
           )}
         >
-          {project.coverImage ? (
+          {cardImage ? (
             <Image
-              src={project.coverImage.src}
-              alt={project.coverImage.alt}
+              src={cardImage.src}
+              alt={cardImage.alt}
               fill
               sizes="(max-width: 639px) calc(100vw - 6rem), (max-width: 1023px) calc(100vw - 9rem), calc(100vw - 46rem)"
               className={cn(
