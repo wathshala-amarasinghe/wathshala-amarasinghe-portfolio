@@ -77,6 +77,12 @@ test.describe("Homepage", () => {
     const projectCards = workSection.locator("[data-project]");
 
     await expect(projectCards).toHaveCount(6);
+    const posCard = projectCards.last();
+    await expect(posCard).toHaveAttribute("data-project", "smart-web-pos");
+    await expect(posCard).toHaveAttribute("href", "/work/smart-web-pos");
+    await posCard.scrollIntoViewIfNeeded();
+    await expect(posCard.getByText("Coming soon", { exact: true })).toBeVisible();
+    await expect(posCard.getByRole("img")).toHaveCount(0);
 
     await workSection
       .getByRole("button", { name: "Web Development", exact: true })
@@ -86,7 +92,7 @@ test.describe("Homepage", () => {
       await projectCards.evaluateAll((cards) =>
         cards.map((card) => card.dataset.project)
       )
-    ).toEqual(["kavon", "smart-web-pos", "info-lanka-security"]);
+    ).toEqual(["kavon", "info-lanka-security", "smart-web-pos"]);
     const kavonPreview = workSection
       .locator('[data-project="kavon"] img')
       .first();
@@ -114,9 +120,9 @@ test.describe("Homepage", () => {
     ).toEqual([
       "kavon",
       "lumi",
-      "smart-web-pos",
       "lmt-go",
       "info-lanka-security",
+      "smart-web-pos",
     ]);
     const infoLankaCard = workSection.locator(
       '[data-project="info-lanka-security"]'

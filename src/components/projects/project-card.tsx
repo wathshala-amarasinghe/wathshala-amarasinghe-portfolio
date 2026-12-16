@@ -54,11 +54,14 @@ export function ProjectCard({ project }: { project: Project }) {
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-black/80 via-[--color-surface] to-[--color-accent-primary]/30 px-6 text-center">
-              <div aria-hidden="true">
+              <div>
                 <span className="text-xs font-semibold tracking-[0.2em] text-white/55 uppercase">
-                  Case Study
+                  {project.status === "published" ? "Coming soon" : "Case Study"}
                 </span>
-                <p className="font-display mt-3 text-2xl font-bold text-white sm:text-4xl">
+                <p
+                  aria-hidden="true"
+                  className="font-display mt-3 text-2xl font-bold text-white sm:text-4xl"
+                >
                   {project.title}
                 </p>
               </div>

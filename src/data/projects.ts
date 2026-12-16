@@ -164,7 +164,7 @@ export const projects: Project[] = [
     gallery: [],
     status: "published",
     featured: false,
-    order: 3,
+    order: 7,
   },
   {
     slug: "nation-spice",
