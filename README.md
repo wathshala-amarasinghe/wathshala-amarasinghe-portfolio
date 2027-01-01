@@ -22,7 +22,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open <http://localhost:3000>. Add real email credentials to `.env.local`; never commit that file.
+Once the development server starts, open <http://localhost:3000> in your browser. Add real email credentials to `.env.local` and keep that file out of version control.
 
 Required environment variables:
 
